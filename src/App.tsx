@@ -1,17 +1,18 @@
-// src/App.tsx
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { Toaster } from 'sonner'
 import WatchlistScreen from './screens/WatchlistScreen'
 import AssetDetailScreen from './screens/AssetDetailScreen'
 import AddTickerScreen from './screens/AddTickerScreen'
 import DolaresScreen from './screens/DolaresScreen'
 import NoticiasScreen from './screens/NoticiasScreen'
 import NoticiaDetailScreen from './screens/NoticiaDetailScreen'
-import BottomNav from './components/BottomNav'
+import BottomNav, { TopNav } from './components/BottomNav'
 
 export default function App() {
   return (
     <BrowserRouter>
-      <div className="max-w-lg mx-auto flex flex-col h-screen">
+      <div className="flex h-dvh w-full flex-col bg-[#fafafa]">
+        <TopNav />
         <div className="flex-1 overflow-hidden">
           <Routes>
             <Route path="/" element={<WatchlistScreen />} />
@@ -25,6 +26,12 @@ export default function App() {
         </div>
         <BottomNav />
       </div>
+      <Toaster
+        position="top-center"
+        toastOptions={{
+          className: 'rounded-xl border border-zinc-200 bg-white text-zinc-900 shadow-sm text-sm',
+        }}
+      />
     </BrowserRouter>
   )
 }

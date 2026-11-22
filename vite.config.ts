@@ -11,9 +11,9 @@ export default defineConfig({
         name: 'Assets Tracker',
         short_name: 'Assets',
         description: 'Seguimiento de activos financieros',
-        theme_color: '#030712',
-        background_color: '#030712',
-        display: 'fullscreen',
+        theme_color: '#fafafa',
+        background_color: '#fafafa',
+        display: 'standalone',
         start_url: '/',
         icons: [
           { src: '/icon-192.png', sizes: '192x192', type: 'image/png' },

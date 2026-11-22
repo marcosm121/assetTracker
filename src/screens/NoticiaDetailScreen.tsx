@@ -1,8 +1,11 @@
 import { useEffect, useState } from 'react'
 import { Navigate, useNavigate, useParams } from 'react-router-dom'
 import ReactMarkdown from 'react-markdown'
+import { ChevronLeft, ExternalLink } from 'lucide-react'
 import { useAdapter } from '../AdapterContext'
-import { CATEGORY_LABELS, CATEGORY_COLORS, relativeTime } from '../utils/newsDisplay'
+import { CATEGORY_COLORS, CATEGORY_LABELS, relativeTime } from '../utils/newsDisplay'
+import { Skeleton } from '../components/ui/Skeleton'
+import { cn } from '../lib/utils'
 
 type ScreenState = 'loading' | 'error' | 'ready'
 
@@ -17,27 +20,47 @@ export default function NoticiaDetailScreen() {
 
   useEffect(() => {
     if (adapter.getNews().length > 0) return
-    adapter.fetchNews()
+    adapter
+      .fetchNews()
       .then(() => setState('ready'))
       .catch(() => setState('error'))
   }, [adapter])
 
   if (state === 'loading') {
     return (
-      <div className="h-full flex items-center justify-center">
-        <div className="w-6 h-6 border-2 border-slate-300 border-t-slate-600 rounded-full animate-spin" />
+      <div className="flex h-full flex-col">
+        <header className="flex items-center border-b border-zinc-200/70 bg-white px-3 py-2.5 pt-safe">
+          <button
+            type="button"
+            onClick={() => navigate('/noticias')}
+            aria-label="Volver"
+            className="flex h-10 w-10 items-center justify-center rounded-full text-zinc-600"
+          >
+            <ChevronLeft className="h-5 w-5" />
+          </button>
+        </header>
+        <div className="space-y-4 p-5">
+          <Skeleton className="h-5 w-32 rounded-full" />
+          <Skeleton className="h-7 w-full" />
+          <Skeleton className="h-7 w-4/5" />
+          <div className="space-y-2 pt-2">
+            <Skeleton className="h-4 w-full" />
+            <Skeleton className="h-4 w-full" />
+            <Skeleton className="h-4 w-5/6" />
+          </div>
+        </div>
       </div>
     )
   }
 
   if (state === 'error') {
     return (
-      <div className="h-full flex flex-col items-center justify-center gap-3 px-8 text-center">
-        <p className="text-slate-500 text-sm">No se pudieron cargar las noticias.</p>
+      <div className="flex h-full flex-col items-center justify-center gap-3 px-8 text-center">
+        <p className="text-sm text-zinc-500">No se pudieron cargar las noticias.</p>
         <button
           type="button"
           onClick={() => navigate('/noticias')}
-          className="text-sm text-blue-600 font-medium"
+          className="rounded-xl bg-zinc-900 px-4 py-2 text-xs font-medium text-white"
         >
           Volver
         </button>
@@ -47,49 +70,75 @@ export default function NoticiaDetailScreen() {
 
   const idx = Number(index)
   const news = adapter.getNews()
-  const item = !isNaN(idx) && idx >= 0 && idx < news.length ? news[idx] : null
+  const item = !Number.isNaN(idx) && idx >= 0 && idx < news.length ? news[idx] : null
 
   if (!item) return <Navigate to="/noticias" replace />
 
   return (
-    <div className="h-full overflow-y-auto">
-      <div className="px-4 pt-4 pb-24">
-        <button
-          type="button"
-          onClick={() => navigate('/noticias')}
-          className="flex items-center gap-1 text-sm text-slate-500 mb-4"
-        >
-          ← Volver
-        </button>
+    <div className="flex h-full flex-col overflow-hidden bg-white">
+      {/* Sticky Header */}
+      <header className="sticky top-0 z-10 border-b border-zinc-200/70 bg-white/95 backdrop-blur-md pt-safe">
+        <div className="mx-auto flex max-w-2xl items-center justify-between px-3 py-2.5 sm:px-6">
+          <button
+            type="button"
+            onClick={() => navigate('/noticias')}
+            aria-label="Volver a noticias"
+            className="flex h-10 w-10 items-center justify-center rounded-full text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-zinc-950 active:bg-zinc-200/70"
+          >
+            <ChevronLeft className="h-5 w-5" />
+          </button>
 
-        <div className="flex items-center gap-2 flex-wrap mb-3">
-          <span className={`text-xs font-medium px-2 py-0.5 rounded-full ${CATEGORY_COLORS[item.category]}`}>
+          <a
+            href={item.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Abrir nota original"
+            className="flex h-10 w-10 items-center justify-center rounded-full text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-950"
+          >
+            <ExternalLink className="h-4 w-4" />
+          </a>
+        </div>
+      </header>
+
+      <main className="flex-1 overflow-y-auto pb-safe">
+        <div className="mx-auto max-w-2xl px-5 py-6 sm:px-6 sm:py-8">
+        <div className="mb-3 flex items-center gap-2 flex-wrap">
+          <span
+            className={cn(
+              'rounded-full px-2.5 py-0.5 text-xs font-medium',
+              CATEGORY_COLORS[item.category]
+            )}
+          >
             {CATEGORY_LABELS[item.category]}
           </span>
-          <span className="text-xs text-slate-400">{item.source}</span>
-          <span className="text-xs text-slate-300">·</span>
-          <span className="text-xs text-slate-400">{relativeTime(item.publishedAt)}</span>
+          <span className="text-xs text-zinc-500">{item.source}</span>
+          <span className="text-xs text-zinc-300">·</span>
+          <span className="text-xs text-zinc-400 tabular-nums">
+            {relativeTime(item.publishedAt)}
+          </span>
         </div>
 
-        <h1 className="text-xl font-bold text-slate-900 leading-snug mb-4">
+        <h1 className="mb-5 text-xl font-bold leading-snug tracking-tight text-zinc-950">
           {item.title}
         </h1>
 
         {item.summary && (
-          <div className="text-sm text-slate-700 leading-relaxed mb-6 [&_h3]:font-semibold [&_h3]:text-slate-900 [&_h3]:mb-2 [&_p]:mb-3">
+          <article className="prose prose-sm prose-zinc max-w-none mb-8 prose-headings:font-semibold prose-headings:tracking-tight prose-p:leading-relaxed">
             <ReactMarkdown>{item.summary}</ReactMarkdown>
-          </div>
+          </article>
         )}
 
         <a
           href={item.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-sm text-blue-600 font-medium"
+          className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-zinc-900 px-4 text-sm font-medium text-white transition-colors hover:bg-zinc-800 active:bg-zinc-950 sm:w-auto sm:px-6"
         >
-          Leer nota completa →
+          <span>Leer nota completa</span>
+          <ExternalLink className="h-4 w-4" />
         </a>
-      </div>
+        </div>
+      </main>
     </div>
   )
 }

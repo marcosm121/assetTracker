@@ -36,9 +36,9 @@ describe('CATEGORY_LABELS', () => {
 
 describe('CATEGORY_COLORS', () => {
   it('has a color class for all categories', () => {
-    expect(CATEGORY_COLORS.argentina).toContain('blue')
-    expect(CATEGORY_COLORS.global).toContain('green')
-    expect(CATEGORY_COLORS.geopolitics).toContain('orange')
-    expect(CATEGORY_COLORS.watchlist).toContain('purple')
+    expect(CATEGORY_COLORS.argentina).toContain('sky')
+    expect(CATEGORY_COLORS.global).toContain('emerald')
+    expect(CATEGORY_COLORS.geopolitics).toContain('amber')
+    expect(CATEGORY_COLORS.watchlist).toContain('zinc')
   })
 })

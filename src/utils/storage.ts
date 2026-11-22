@@ -1,7 +1,8 @@
 import type { VariationPeriod } from '../adapters/types'
 
-interface Preferences {
+export interface Preferences {
   variationPeriod: VariationPeriod
+  currency?: 'ars' | 'usd'
 }
 
 const KEYS = {
@@ -30,10 +31,14 @@ export function savePreferences(prefs: Partial<Preferences>): void {
 
 export function loadPreferences(): Preferences {
   const raw = localStorage.getItem(KEYS.PREFERENCES)
-  if (!raw) return { variationPeriod: '1d' }
+  if (!raw) return { variationPeriod: '1d', currency: 'ars' }
   try {
-    return JSON.parse(raw)
+    const parsed = JSON.parse(raw) as Partial<Preferences>
+    return {
+      variationPeriod: parsed.variationPeriod ?? '1d',
+      currency: parsed.currency === 'usd' ? 'usd' : 'ars',
+    }
   } catch {
-    return { variationPeriod: '1d' }
+    return { variationPeriod: '1d', currency: 'ars' }
   }
 }

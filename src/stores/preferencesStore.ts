@@ -9,14 +9,20 @@ interface PreferencesState {
   setCurrency: (c: 'ars' | 'usd') => void
 }
 
+const initial = loadPreferences()
+
 export const usePreferencesStore = create<PreferencesState>((set) => ({
-  variationPeriod: loadPreferences().variationPeriod,
+  variationPeriod: initial.variationPeriod,
 
   setVariationPeriod: (period) => {
     savePreferences({ variationPeriod: period })
     set({ variationPeriod: period })
   },
 
-  currency: 'ars',
-  setCurrency: (c) => set({ currency: c }),
+  currency: initial.currency ?? 'ars',
+
+  setCurrency: (c) => {
+    savePreferences({ currency: c })
+    set({ currency: c })
+  },
 }))
