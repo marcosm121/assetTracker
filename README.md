@@ -2,7 +2,9 @@
 
 Mobile-first web application for tracking Argentine financial market assets (CEDEARs, local stocks, and bonds). It displays real-time prices in ARS and USD (MEP-adjusted), historical price charts and period variations, USD exchange rates, and LLM-curated market news.
 
-![Assets Tracker - Watchlist](public/main-screen.png)
+| Watchlist | Asset Detail & Chart | Curated News |
+|:---:|:---:|:---:|
+| ![Assets Tracker - Watchlist](public/main-screen.png) | ![Assets Tracker - Asset Detail](public/asset-detail.png) | ![Assets Tracker - News Summary](public/news-detail.png) |
 
 ## Features
 
