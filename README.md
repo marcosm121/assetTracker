@@ -1,34 +1,34 @@
 # Assets Tracker
 
-Aplicación web para seguimiento de activos financieros del mercado argentino. Muestra precios en ARS y USD, variaciones por período, cotizaciones del dólar y noticias del mercado.
+Web application for tracking Argentine financial market assets. Displays prices in ARS and USD, period-over-period variations, USD exchange rates, and market news.
 
 ![Assets Tracker - Watchlist](public/main-screen.png)
 
-## Funcionalidades
+## Features
 
-- **Watchlist** — lista de activos con precio actual en ARS/USD y variación configurable (1D, 1S, 1M, 3M)
-- **Detalle de activo** — precio actual y grilla de variaciones por los cuatro períodos
-- **Dólares** — cotizaciones oficial, blue, bolsa y CCL con variación histórica
-- **Noticias** — feed de noticias del mercado con resumen en markdown por nota
-- **Agregar/quitar tickers** — alta y baja de activos en tiempo real
+- **Watchlist** — list of assets with current price in ARS/USD and configurable variation (1D, 1W, 1M, 3M)
+- **Asset detail** — current price and variation grid across all four periods
+- **USD rates** — official, blue, MEP (bolsa), and CCL exchange rates with historical variation
+- **News** — market news feed with markdown summaries per article
+- **Add/remove tickers** — add and remove assets in real time
 
-## Tecnologías
+## Tech Stack
 
 - React + TypeScript + Vite
-- Zustand (estado global)
+- Zustand (global state)
 - React Router
-- Vitest (tests unitarios)
+- Vitest (unit tests)
 
-## Requisitos
+## Requirements
 
-Requiere el backend [investorData](https://github.com/marcosm121/investorData) corriendo en `http://localhost:3000` (o configurar `VITE_INVESTOR_DATA_URL` en `.env`).
+Requires the [investorData](https://github.com/marcosm121/investorData) backend running at `http://localhost:3000` (or configure `VITE_INVESTOR_DATA_URL` in `.env`).
 
-## Desarrollo
+## Development
 
 ```bash
 npm install
-npm run dev       # servidor de desarrollo con hot reload
-npm test          # tests unitarios
-npm run build     # build de producción
+npm run dev       # development server with hot reload
+npm test          # unit tests
+npm run build     # production build
 npm run lint      # linter
 ```
